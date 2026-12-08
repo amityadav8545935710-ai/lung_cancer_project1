@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Lung Cancer Lab</title>
+
+<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+/* Layout */
+.main {
+    display: flex;
+    height: 100vh;
+}
+
+/* LEFT SIDE (ANIMATION) */
+.left {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* RIGHT SIDE */
+.right {
+    width: 50%;
+    padding: 40px;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 15px;
+}
+
+/* Inputs */
+input, button {
+    margin: 10px 0;
+    padding: 10px;
+    width: 100%;
+}
+
+button {
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Report */
+.report {
+    background: white;
+    color: black;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+<!-- ✅ LEFT SIDE: REAL LUNGS ANIMATION -->
+<div class="left">
+    <lottie-player 
+        src="https://assets9.lottiefiles.com/packages/lf20_j1adxtyb.json"
+        background="transparent"
+        speed="1"
+        style="width: 400px;"
+        loop autoplay>
+    </lottie-player>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="right">
+
+<h1>🧠 AI Lung Cancer Lab</h1>
+
+<div class="card">
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="text" name="name" placeholder="Patient Name" required>
+    <input type="file" name="file" required>
+    <button type="submit">Analyze Scan</button>
+</form>
+
+{% if result %}
+<div class="report">
+
+<h3>🧾 Medical Report</h3>
+
+<p><b>Name:</b> {{ name }}</p>
+<p><b>Date:</b> {{ date }}</p>
+<p><b>Diagnosis:</b> {{ result }}</p>
+
+<p><b>AI Explanation:</b></p>
+<p>
+AI detected abnormal patterns in lung scan.
+Highlighted region indicates possible tumor or infection.
+</p>
+
+{% if image %}
+<h4>🔍 Detected Area:</h4>
+<img src="{{ image }}" width="100%">
+{% endif %}
+
+</div>
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
